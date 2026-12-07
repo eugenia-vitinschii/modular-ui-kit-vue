@@ -335,11 +335,49 @@ _This component does not emit custom events._
 
 ### 🟢 MukErrorState 🟢
 
+An error-state placeholder component displaying a centered danger heading and description, customizable dimensions (`width` and `height` formatted via `formatSize`), and an `action` slot for recovery controls.
+
+#### Props
+
+| Prop          | Type               | Default                                     | Description                                                                             |
+| :------------ | :----------------- | :------------------------------------------ | :-------------------------------------------------------------------------------------- |
+| `title`       | `string`           | `"Oops! Something went wrong"`              | Centered error heading rendered inside an `h3` with the `danger` variant via `MukText`. |
+| `description` | `string`           | `'Failed to fetch data. Please try again.'` | Centered supporting text explaining the error.                                          |
+| `width`       | `string \| number` | `undefined`                                 | Custom container width normalized with `formatSize`.                                    |
+| `height`      | `string \| number` | `undefined`                                 | Custom container height normalized with `formatSize`.                                   |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+| Slot     | Description                                                                                            |
+| :------- | :----------------------------------------------------------------------------------------------------- |
+| `action` | Optional recovery action controls (such as a retry button) rendered inside `.muk-error-state__action`. |
+
 ---
 
 ### 🟢 MukSkeleton 🟢
 
----
+A loading placeholder (skeleton) component supporting multiple shape presets (`text`, `circle`, `rect`), custom dimensions (`width` and `height`), and an optional shimmer animation.
+
+#### Props
+
+| Prop      | Type               | Default     | Description                                                                                                   |
+| :-------- | :----------------- | :---------- | :------------------------------------------------------------------------------------------------------------ |
+| `type`    | `UISkeletonType`   | `'text'`    | Shape preset applied as `muk-skeleton__${type}` (`'text'`, `'circle'`, or `'rect'`).                          |
+| `width`   | `string \| number` | `undefined` | Custom skeleton width (`number` values are converted to `px`). For `'circle'`, also sets `height` if omitted. |
+| `height`  | `string \| number` | `undefined` | Custom skeleton height (`number` values are converted to `px`). For `'circle'`, also sets `width` if omitted. |
+| `shimmer` | `boolean`          | `true`      | Enables or disables the `.muk-shimmer` loading animation class.                                               |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+## _This component does not define custom slots._
 
 ### 🟢 MukBadge 🟢
 

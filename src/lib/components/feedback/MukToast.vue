@@ -38,35 +38,42 @@ let interval: number | null = null
 let remaining = props.toast.duration
 let startTime = Date.now()
 
-/* remove */
+
 function remove() {
+   if (interval) clearInterval(interval)
    removeToast(props.toast.id)
 }
 
-/* tick */
+
 function tick() {
    const elapsed = Date.now() - startTime
-   progress.value = 100 - (elapsed / props.toast.duration) * 100
+   const timeLeft = Math.max(0, remaining - elapsed)
 
-   if (elapsed >= remaining) {
+   progress.value = (timeLeft / props.toast.duration) * 100
+
+   if (timeLeft <= 0) {
       remove()
    }
 }
 
-/* pause */
 function pause() {
-   if (interval) clearInterval(interval)
-   remaining -= Date.now() - startTime
+   if (interval) {
+      clearInterval(interval)
+      interval = null
+   }
+
+   remaining = Math.max(0, remaining - (Date.now() - startTime))
 }
 
-/* resume */
+
 function resume() {
+   if (interval) clearInterval(interval)
    startTime = Date.now()
    interval = window.setInterval(tick, 16)
 }
-/* Hooks */
+
 onMounted(() => {
-   interval = window.setInterval(tick, 16)
+   resume()
 })
 
 onUnmounted(() => {

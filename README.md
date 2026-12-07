@@ -421,13 +421,62 @@ _This component does not emit custom events._
 
 #### Slots
 
-## _This component does not define custom slots._
+_This component does not define custom slots._
+
+---
 
 ### 🟢 MukModal 🟢
+
+A modal dialog component rendered into `body` via `<Teleport>` with a fade transition, backdrop click dismissal, `v-model:open` support, variant styling, an optional title header, and `content` and `actions` slots.
+
+#### Props
+
+| Prop      | Type        | Default       | Description                                                                                |
+| :-------- | :---------- | :------------ | :----------------------------------------------------------------------------------------- |
+| `open`    | `boolean`   | —             | Controls whether the modal is visible (`v-model:open`).                                    |
+| `title`   | `string`    | `undefined`   | Optional modal heading rendered in `.muk-modal__header` via `MukText`.                     |
+| `variant` | `UIVariant` | `'secondary'` | Visual style variant applied as `muk-modal--${variant}` and passed to the title `MukText`. |
+
+#### Emits
+
+| Event         | Payload          | Description                                                                     |
+| :------------ | :--------------- | :------------------------------------------------------------------------------ |
+| `update:open` | `value: boolean` | Emitted with `false` when the backdrop is clicked to request closing the modal. |
+
+#### Slots
+
+| Slot      | Description                                                      |
+| :-------- | :--------------------------------------------------------------- |
+| `content` | Main body content rendered inside `.muk-modal__content`.         |
+| `actions` | Action buttons or controls rendered inside `.muk-modal__footer`. |
 
 ---
 
 ### 🟢 MukCommentItem 🟢
+
+A comment item component displaying an author avatar (image, fallback SVG icon, or custom slot), author name (plain text or `router-link`), timestamp, optional author subtitle (`about`), comment body text, and an `actions` slot.
+
+#### Props
+
+| Prop            | Type               | Default     | Description                                                                                      |
+| :-------------- | :----------------- | :---------- | :----------------------------------------------------------------------------------------------- |
+| `name`          | `string`           | —           | Author display name rendered in the comment header.                                              |
+| `created`       | `string`           | —           | Formatted creation date or relative timestamp displayed in muted caption style.                  |
+| `text`          | `string`           | `undefined` | Main comment body text.                                                                          |
+| `about`         | `string`           | `undefined` | Optional secondary note or role/status line below the header.                                    |
+| `avatar`        | `string`           | `undefined` | Image URL for the author avatar; falls back to a default SVG placeholder when omitted.           |
+| `authorProfile` | `string \| object` | `undefined` | Target route passed as `to` when `name` renders as a `router-link`; renders as `p` when omitted. |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+| Slot      | Description                                                                                                       |
+| :-------- | :---------------------------------------------------------------------------------------------------------------- |
+| `avatar`  | Custom avatar content overriding the default image and placeholder SVG icon.                                      |
+| `actions` | Optional action controls (such as reply or delete buttons) rendered inside `.muk-comment-item__content--actions`. |
 
 ---
 

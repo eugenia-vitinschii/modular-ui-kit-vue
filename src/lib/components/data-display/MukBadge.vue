@@ -1,6 +1,6 @@
 <template>
    <div class="muk-badge" :class="[`muk-badge--${variant}`, `muk-badge--${size}`]">
-      <div class="muk-badge__icon" v-if="$slots.icon || $slots.default">
+      <div class="muk-badge__icon" v-if="$slots.icon">
          <slot name="icon"></slot>
       </div>
       <div class="muk-badge__text" v-if="text || $slots.text">
@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-/* COMPONNENTS */
+/* COMPONENTS */
 import MukText from '../typography/MukText.vue'
 
 /* TYPES */
@@ -30,4 +30,8 @@ withDefaults(defineProps<Props>(), {
    size: "md",
 })
 
+defineSlots<{
+   icon?: (props: {}) => any
+   text?: (props: {}) => any
+}>()
 </script>

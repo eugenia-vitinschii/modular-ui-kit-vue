@@ -1,5 +1,6 @@
 <template>
-   <div class="muk-skeleton" :class="[`muk-skeleton__${type}`, { 'muk-shimmer': shimmer }]" :style="customSize">
+   <div class="muk-skeleton" aria-hidden="true" :class="[`muk-skeleton__${type}`, { 'muk-shimmer': shimmer }]"
+      :style="customSize">
    </div>
 </template>
 
@@ -41,7 +42,7 @@ const customSize = computed(() => {
       sizes.height = heightValue
 
       if (props.type === 'circle' && !props.width) {
-         sizes.height = heightValue
+         sizes.width = heightValue
       }
    }
    return sizes

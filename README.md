@@ -381,11 +381,47 @@ _This component does not emit custom events._
 
 ### 🟢 MukBadge 🟢
 
+A compact status or label badge component supporting color variants (`UITextVariant`), size presets (`sm`, `md`, `lg`), a `text` prop, and slots for custom icons and text content.
+
+#### Props
+
+| Prop      | Type            | Default     | Description                                                                         |
+| :-------- | :-------------- | :---------- | :---------------------------------------------------------------------------------- |
+| `variant` | `UITextVariant` | `"primary"` | Color variant applied as `muk-badge--${variant}` and passed to the inner `MukText`. |
+| `size`    | `UISize`        | `"md"`      | Size preset applied as `muk-badge--${size}` (`'sm'`, `'md'`, or `'lg'`).            |
+| `text`    | `string`        | `undefined` | Fallback text rendered inside the badge when the `text` slot is not provided.       |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+| Slot      | Description                                                             |
+| :-------- | :---------------------------------------------------------------------- |
+| `icon`    | Optional icon content rendered inside `.muk-badge__icon`.               |
+| `text`    | Custom badge text content (falls back to the `text` prop when omitted). |
+| `default` | Triggers rendering of the `.muk-badge__icon` container when present.    |
+
 ---
 
 ### 🟢 MukToast 🟢
 
----
+A toast notification component displaying a message, variant styling, a live progress indicator, automatic dismissal, pause-on-hover behavior, and a close icon button.
+
+#### Props
+
+| Prop    | Type    | Default | Description                                                                                              |
+| :------ | :------ | :------ | :------------------------------------------------------------------------------------------------------- |
+| `toast` | `Toast` | —       | Toast item object (`id`, `message`, `variant`, `duration`) driving appearance, text, and timer behavior. |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+## _This component does not define custom slots._
 
 ### 🟢 MukModal 🟢
 

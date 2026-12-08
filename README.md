@@ -512,6 +512,29 @@ A comment submission form component featuring a user avatar (image, fallback SVG
 
 ### 🟢 MukMetricCard 🟢
 
+A metric display card showing a title, primary value, customizable or default icon, trend change badge with directional support (`invert`), period label, and skeleton placeholders during loading states.
+
+#### Props
+
+| Prop           | Type             | Default | Description                                                                                                                           |
+| :------------- | :--------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`        | `string`         | —       | Metric label or title rendered in muted subheading style.                                                                             |
+| `value`        | `string \| null` | —       | Primary metric value displayed when not loading.                                                                                      |
+| `change`       | `number \| null` | `null`  | Percentage or numeric delta used to compute trend direction and formatted badge text.                                                 |
+| `changePeriod` | `string`         | `''`    | Comparison period label (such as `'vs last month'`) displayed alongside the badge.                                                    |
+| `invert`       | `boolean`        | `false` | Inverts trend evaluation so negative changes map to `success` and positive changes map to `danger` (useful for error rates or churn). |
+| `loading`      | `boolean`        | `false` | Displays `MukSkeleton` placeholders in place of the value, badge, and period text.                                                    |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+| Slot   | Description                                                             |
+| :----- | :---------------------------------------------------------------------- |
+| `icon` | Custom icon overriding the default fallback SVG inside `.muk-svg-icon`. |
+
 ---
 
 ### 🟢 MukPagination 🟢

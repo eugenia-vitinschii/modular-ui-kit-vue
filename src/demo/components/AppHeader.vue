@@ -3,7 +3,7 @@
       <div class="muk-container">
          <div class="muk-header__wrapper">
             <div class="muk-header__logo">
-               <muk-text as="router-link" :varinat="'primary'" :to="'/'">[Modular UI Kit]</muk-text>
+               <muk-text as="router-link" :varinat="'primary'" :to="'/'">[modular-ui-kit-vue]</muk-text>
             </div>
             <nav class="muk-header__nav">
                <ul>
@@ -34,14 +34,9 @@
 </template>
 
 <script setup lang="ts">
-/* VUE & ROUTER */
 import { useRouter } from 'vue-router';
-
-/* COMPONENTS */
 import MukText from '@/lib/components/typography/MukText.vue';
 import MukIconButton from '@/lib/components/buttons/MukIconButton.vue';
-
-/* STORE */
 import { useAuthStore } from '@/auth/store/useAuthStore';
 
 const auth = useAuthStore()

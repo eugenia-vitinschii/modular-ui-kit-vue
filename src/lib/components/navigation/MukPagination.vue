@@ -1,21 +1,23 @@
 <template>
    <div class="muk-pagination">
-      <muk-icon-button :disabled="page === 1" @click="$emit('change', page - 1)" aria-label="Previous page">
-         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+      <muk-icon-button :disabled="page <= 1" @click="$emit('change', page - 1)" aria-label="Previous page">
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
             <path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z" />
          </svg>
       </muk-icon-button>
       <div class="muk-pagination__desktop">
-         <muk-icon-button v-for="i in pages" :key="i + ''" :disabled="i === '...'" :class="{ 'is-active': i === page }"
-            @click="typeof i === 'number' && $emit('change', i)">
-            <muk-text>{{ i }}</muk-text>
+         <muk-icon-button :aria-current="item === page ? 'page' : undefined" v-for="(item, idx) in pages"
+            :key="typeof item === 'number' ? `page-${item}` : `dots-${idx}`" :disabled="item === '...'"
+            :class="{ 'is-active': item === page }" @click="typeof item === 'number' && $emit('change', item)">
+            <muk-text>{{ item }}</muk-text>
          </muk-icon-button>
       </div>
       <div class="muk-pagination__mobile">
          <muk-text>{{ page }} / {{ totalPages }}</muk-text>
       </div>
-      <muk-icon-button :disabled="page === totalPages" @click="$emit('change', page + 1)" aria-label="Next page">
-         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960">
+      <muk-icon-button :disabled="totalPages <= 1 || page >= totalPages" @click="$emit('change', page + 1)"
+         aria-label="Next page">
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
             <path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z" />
          </svg>
       </muk-icon-button>
@@ -23,23 +25,20 @@
 </template>
 
 <script setup lang="ts">
-/* VUE */
 import { computed } from 'vue';
-
-/* COMPONENTS */
 import MukIconButton from '../buttons/MukIconButton.vue';
 import MukText from '../typography/MukText.vue';
 
-/* PROPS */
 const props = defineProps<{
    page: number
    totalPages: number
 }>()
 
-/* EMITS */
 const emit = defineEmits<{
    (e: 'change', page: number): void
 }>()
+
+defineSlots<Record<string, never>>()
 
 const pages = computed(() => {
    const total = props.totalPages

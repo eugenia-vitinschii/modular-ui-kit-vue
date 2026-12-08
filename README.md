@@ -539,6 +539,25 @@ _This component does not emit custom events._
 
 ### 🟢 MukPagination 🟢
 
+A pagination component providing previous and next navigation buttons, a computed page range with ellipsis (`...`) for desktop viewports, and a compact `page / totalPages` indicator for mobile viewports.
+
+#### Props
+
+| Prop         | Type     | Default | Description                         |
+| :----------- | :------- | :------ | :---------------------------------- |
+| `page`       | `number` | —       | Current active 1-based page number. |
+| `totalPages` | `number` | —       | Total number of available pages.    |
+
+#### Emits
+
+| Event    | Payload        | Description                                                                                 |
+| :------- | :------------- | :------------------------------------------------------------------------------------------ |
+| `change` | `page: number` | Emitted with the target page number when a page button or previous/next control is clicked. |
+
+#### Slots
+
+_This component does not define custom slots._
+
 ---
 
 ## UI Types

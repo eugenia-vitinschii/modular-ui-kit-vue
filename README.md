@@ -94,6 +94,8 @@ Comments
 
 [![Wiki Documentation](https://img.shields.io/badge/docs-GitHub_Wiki-blue?style=for-the-badge&logo=github)](https://github.com/eugenia-vitinschii/modular-ui-kit/wiki/Muk-Button-Component)
 
+---
+
 ### 🟢 MukText 🟢
 
 A polymorphic typography component used to render semantic text elements (`p`, `span`, headings, links, etc.) with consistent font scales, color variants, and alignment tokens.
@@ -305,7 +307,7 @@ A multi-line text input component built around a native `<textarea>` element, su
 
 #### Slots
 
-## _This component does not define custom slots._
+_This component does not define custom slots._
 
 ### 🟢 MukEmptyState 🟢
 
@@ -377,7 +379,7 @@ _This component does not emit custom events._
 
 #### Slots
 
-## _This component does not define custom slots._
+_This component does not define custom slots._
 
 ### 🟢 MukBadge 🟢
 
@@ -481,6 +483,30 @@ _This component does not emit custom events._
 ---
 
 ### 🟢 MukCommentForm 🟢
+
+A comment submission form component featuring a user avatar (image, fallback SVG placeholder, or custom `avatar` slot), a `MukTextarea` input with `Ctrl+Enter` / `Cmd+Enter` shortcut support, empty-content validation, `disabled` and `loading` states, and automatic field reset on submit.
+
+#### Props
+
+| Prop            | Type      | Default      | Description                                                                          |
+| :-------------- | :-------- | :----------- | :----------------------------------------------------------------------------------- |
+| `avatar`        | `string`  | `undefined`  | Image URL for the user avatar; falls back to a default SVG placeholder when omitted. |
+| `placeholder`   | `string`  | `'Type ...'` | Placeholder text passed to the inner `MukTextarea`.                                  |
+| `disabled`      | `boolean` | `false`      | Disables the textarea and submit button when `true`.                                 |
+| `loading`       | `boolean` | `false`      | Disables inputs and displays a loading state on the submit `MukIconButton`.          |
+| `resetOnSubmit` | `boolean` | `true`       | Clears the comment input field automatically after emitting `submit`.                |
+
+#### Emits
+
+| Event    | Payload                      | Description                                                             |
+| :------- | :--------------------------- | :---------------------------------------------------------------------- |
+| `submit` | `value: { content: string }` | Emitted with trimmed comment text when the form is submitted and valid. |
+
+#### Slots
+
+| Slot     | Description                                                                  |
+| :------- | :--------------------------------------------------------------------------- |
+| `avatar` | Custom avatar content overriding the default image and placeholder SVG icon. |
 
 ---
 

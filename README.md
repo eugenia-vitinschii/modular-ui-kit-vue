@@ -560,6 +560,51 @@ _This component does not define custom slots._
 
 ---
 
+### 🟢 MukBreadcrumbs 🟢
+
+A route-aware breadcrumb navigation component built on `vue-router` that derives trail items from matched routes with `meta.title`, resolves dynamic route parameters, adds a leading `'Home'` link outside `'/'`, and includes a back button via `router.back()`.
+
+#### Props
+
+_This component does not accept props._
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+_This component does not define custom slots._
+
+### 🟢 MukChart 🟢
+
+A `Chart.js` wrapper component supporting an optional title header, skeleton loading state, empty data fallback via `MukEmptyState` (`emptyTitle` and `emptyDescription`), configurable height, chart type, and options, plus in-place data/options updates, re-initialization, and cleanup on unmount.
+
+#### Props
+
+| Prop               | Type                | Default     | Description                                                                                           |
+| :----------------- | :------------------ | :---------- | :---------------------------------------------------------------------------------------------------- |
+| `title`            | `string`            | `undefined` | Optional chart heading rendered above the chart area.                                                 |
+| `loading`          | `boolean`           | `false`     | Displays a full-area `MukSkeleton` placeholder instead of empty or chart content.                     |
+| `height`           | `string \| number`  | `'300px'`   | CSS height (or pixel number) applied to loading, empty, and canvas wrapper containers.                |
+| `emptyTitle`       | `string`            | `undefined` | Custom heading forwarded to `MukEmptyState` when no data is available.                                |
+| `emptyDescription` | `string`            | `undefined` | Custom description forwarded to `MukEmptyState` when no data is available.                            |
+| `type`             | `ChartType`         | `'bar'`     | `Chart.js` chart type (such as `'bar'`, `'line'`, `'pie'`, `'doughnut'`).                             |
+| `data`             | `ChartData \| null` | `—`         | `Chart.js` datasets and labels object; triggers `MukEmptyState` when `null` or devoid of data points. |
+| `options`          | `ChartOptions`      | `undefined` | Custom `Chart.js` configuration merged over `{ responsive: true, maintainAspectRatio: false }`.       |
+
+#### Emits
+
+_This component does not emit custom events._
+
+#### Slots
+
+_This component does not define custom slots._
+
+### 🟢 MukTable 🟢
+
+---
+
 ## UI Types
 
 Shared TypeScript union types used across `modular-ui-kit-vue` components for variants, sizes, typography, controls, and loading placeholders. Importing and re-exporting them from your package entry lets consumers type component props, wrappers, and form state safely.

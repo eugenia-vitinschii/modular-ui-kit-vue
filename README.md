@@ -4,7 +4,7 @@
 [![NPM Downloads](https://img.shields.io/npm/dm/modular-ui-kit-vue?color=35495e)](https://www.npmjs.com/package/modular-ui-kit-vue)
 [![GitHub Clones](https://img.shields.io/badge/dynamic/json?color=success&label=Clone&query=count&url=https://gist.githubusercontent.com/eugenia-vitinschii/2e6247835bbf3928be881ca260cad051/raw/clone.json&logo=github)](https://github.com/MShawon/github-clone-count-badge)
 
-A lightweight, high-performance UI component library for **Vue 3 + TypeScript**. Built on a unified system of design tokens, thoughtful accessibility (a11y) basics, and maximum performance optimization.
+A lightweight, high-performance UI component library for **Vue 3 + TypeScript**. Built on shared design tokens and styles from `modular-ui-kit-styles`, thoughtful accessibility (a11y) basics, and clean performance practices.
 
 [Demo Project (main branch)](https://github.com/eugenia-vitinschii/modular-ui-kit-vue/tree/main) •
 [Wiki & Documentation](https://github.com/eugenia-vitinschii/modular-ui-kit-vue/wiki)
@@ -12,9 +12,9 @@ A lightweight, high-performance UI component library for **Vue 3 + TypeScript**.
 ## Features
 
 - **Lightweight & Fast:** Minimal bundle size with zero heavy third-party dependencies.
-- **Design Tokens:** All style are powered by native `--muk-*` CSS variables.
-- **Scope Isolation:** All components use the `Muk*` prefix (`<muk-button>`, `<muk-input>`), eliminating conflicts with standard HTML tags or other UI libraries.
-- **Accessible (a11y):** Built-in support for ARIA attributes, focus management, and full keyboard navigation.
+- **Shared Styles & Design Tokens:** Styles and native `--muk-*` CSS variables live in `modular-ui-kit-styles`, keeping tokens and layouts consistent across projects.
+- **Scope Isolation:** All components use the `Muk*` prefix (`<muk-button>`, `<muk-input>`), avoiding conflicts with standard HTML tags or other UI libraries.
+- **Accessible (a11y):** Built-in support for ARIA attributes, focus management, and keyboard navigation.
 
 ## Installation
 
@@ -37,9 +37,9 @@ yarn add modular-ui-kit-vue
   <muk-text as="h2" type="muk-subheading" variant="warning">Craft flexible & lightweight Vue 3 interface<base-text>
   <muk-text variant="muted">Explore reusable components, custom design tokens, and flexible typography out of the box.</base-text>
 </template>
+
 <script setup lang="ts">
 import { MukText } from 'modular-ui-kit-vue'
-import 'modular-ui-kit-vue/dist/modular-ui-kit-vue.css'
 </script>
 ```
 
@@ -87,8 +87,8 @@ Data Display
 
 Comments
 
-- MukCommentItem
-- MukCommentForn
+- MukCommentItem: Comment display item with author/avatar, timestamp, body text, and optional actions
+- MukCommentForm: Comment submission form with avatar slot/fallback, MukTextarea, Ctrl+Enter / Cmd+Enter submit, empty validation, loading/disabled states, and optional field reset
 
 ### Documentation
 
@@ -603,7 +603,19 @@ _This component does not define custom slots._
 
 ### 🟢 MukTable 🟢
 
----
+Style-only table layout in the library (`.muk-table-wrapper`, `.muk-table`, and `.muk-table__actions` with `ActionsLayoutType = 'column' | 'row'`), demonstrated here via a sample user table built with `MukText`, `MukBadge`, and `MukButton`.
+
+### Props
+
+_No library component props — the package exports table styles and `ActionsLayoutType = 'column' | 'row'` (`'column' | 'row'`)._
+
+### Emits
+
+_No library component emits — actions in the demo are handled in consumer code._
+
+### Slots
+
+_No library component slots._
 
 ## UI Types
 
